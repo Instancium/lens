@@ -1,11 +1,16 @@
 # Instancium Lens
 
-Local-first AI workspace for document understanding, built on Instancium.Vectra
-and the official InstantAIGate.Client SDK.
+> [!IMPORTANT]
+> **R&D Concept & Research Prototype.** Instancium Lens is published as an open-source reference architecture and working prototype demonstrating local-first document indexing and citation-grounded verification on `Instancium.Vectra` and `InstantAIGate`. It is **not packaged for general production use**. Production hardening, enterprise document pipelines (PDF, DOCX), corporate IAM/RBAC integration, and domain-specific accuracy tuning are scoped exclusively through [enterprise design partnerships](https://instancium.com/#services).
 
-Lens indexes your documents on-device and answers natural-language questions with
+Local-first AI workspace for document understanding, built on `Instancium.Vectra`
+and the official `InstantAIGate.Client` SDK.
+
+Lens indexes documents on-device and answers natural-language questions with
 numbered citations back to the exact source chunk. No mandatory cloud dependency:
 retrieval runs in-process (Vectra), inference runs on your machine (InstantAIGate).
+
+For the full reference architecture (Local vs. Corporate topology, access boundaries, and continuity model), see the [Instancium Lens Architecture Overview](https://instancium.com/Solutions/Lens).
 
 ## Why Lens
 
@@ -53,19 +58,19 @@ retrieval runs in-process (Vectra), inference runs on your machine (InstantAIGat
 - **Citations**: every answer carries `[n]` markers bound to
   `Citation(Number, Source, ChunkIndex, Text)`; the UI renders them as collapsible sources.
 
-## Core Features (current build)
+## Scope & Maturity (Research Prototype)
 
-| Feature | Status |
+| Capability | Status |
 | --- | --- |
-| Recursive indexing of `.txt` / `.md` folders | Shipped |
-| Live indexing progress and result summary (files, chunks) | Shipped |
-| Per-folder index storage with restart-safe profile binding | Shipped |
-| Grounded Q&A with stage visibility and token streaming | Shipped |
-| Numbered citations with source path and chunk index | Shipped |
-| PDF and Office formats | Roadmap: post-MVP, via new `IFileParser` implementations |
-| Rerank, query rewriting, multi-turn context | Roadmap: Phase 5; the SDK already ships `IChatMapReduceClient` and `CheckpointedChatContextStrategy` as extension seams |
-| AI Output Verification (`Verify Mode`) | Roadmap / Target Research: atomic claim decomposition and closed-world verification of external AI outputs against local Vectra collections |
-| Domain-adapted LoRA verifiers | Roadmap: fine-tuning and attaching task- or domain-specific LoRA adapters directly in `InstantAIGate` |
+| Recursive indexing of `.txt` / `.md` folders | Implemented (Prototype) |
+| Live indexing progress and result summary (files, chunks) | Implemented (Prototype) |
+| Per-folder index storage with restart-safe profile binding | Implemented (Prototype) |
+| Grounded Q&A with stage visibility and token streaming | Implemented (Prototype) |
+| Numbered citations with source path and chunk index | Implemented (Prototype) |
+| PDF and Office formats (DOCX, tables, OCR) | Pilot / Extension Seam: via custom `IFileParser` implementations (not included in the research prototype) |
+| Rerank, query rewriting, multi-turn context | Research Scope: the SDK already exposes `IChatMapReduceClient` and `CheckpointedChatContextStrategy` as extension seams |
+| AI Output Verification (`Verify Mode`) | Target Research: atomic claim decomposition and closed-world verification of external AI outputs against local Vectra collections |
+| Domain-adapted LoRA verifiers | Target Research / Enterprise Pilot: fine-tuning and attaching task- or domain-specific LoRA adapters directly in `InstantAIGate` |
 
 ## Target Research: AI Output Verification
 
@@ -106,7 +111,7 @@ across restarts, so chat resolves the same index after relaunch.
 Enterprise mode (remote Vectra) is a configuration-driven switch of `IVectraEngine`;
 business logic (`IngestionService`, `ChatService`) stays unchanged.
 
-## Quick Start
+## Quick Start (Evaluation & Development)
 
 Prerequisites:
 
@@ -145,6 +150,10 @@ Bundled `Resources/Raw/appsettings.json`, overridable by environment variables:
 | `Vectra:IndexFolderName` | `.instancium` | Index subfolder inside the scanned root |
 | `Chat:TopK` | `5` | Context chunks retrieved per question |
 | `Chunking:ChunkSize` / `Chunking:Overlap` | `512` / `50` | Chunker parameters |
+
+## Architecture & Enterprise Pilots
+
+Instancium Lens is maintained as an R&D showcase and a candidate for dedicated corporate deployments. Organizations interested in perimeter integration, custom document ingestion (PDF/DOCX), or domain-adapted LoRA verifiers can review the [Lens Architecture Page](https://instancium.com/Solutions/Lens) and [Enterprise Design Partnerships](https://instancium.com/#services).
 
 ## License & Trademark
 
